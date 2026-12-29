@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Give feedback
+    url: https://zarcai.tech/feedback/
+    about: Tell us how you use the Bridge and what to improve. Your answers are not public.
+  - name: Get help
+    url: https://zarcai.tech/bridge/#help
+    about: The common problems and their fixes, and the address to write to.

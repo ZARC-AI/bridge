@@ -1,0 +1,43 @@
+# Every night, just after midnight UTC: read GitHub's download totals and write them down.
+name: Record downloads
+
+on:
+  schedule:
+    - cron: '23 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: record-downloads
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Read the totals
+        id: count
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DAY: ${{ github.event_name == 'schedule' && 'yesterday' || 'today' }}
+        run: ./tools/record-downloads.ps1 -Repository $env:GITHUB_REPOSITORY -Day $env:DAY
+
+      - name: Keep the record
+        shell: bash
+        env:
+          MESSAGE: ${{ steps.count.outputs.message }}
+        run: |
+          git add records/downloads.csv
+          if git diff --cached --quiet; then echo "Nothing new to keep."; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "$MESSAGE"
+          git pull --rebase --quiet origin main
+          git push --quiet origin HEAD:main

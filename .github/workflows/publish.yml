@@ -1,0 +1,27 @@
+# A new version. tools/new-release.ps1 pushes a branch named release/<version> that carries the
+# package; this publishes it as a release and deletes the branch.
+name: Publish a version
+
+on:
+  push:
+    branches: ['release/*']
+
+permissions:
+  contents: write # the release, its tag, and deleting the branch
+  actions: write # starting the download record
+
+concurrency:
+  group: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Publish the package on this branch
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./tools/publish-release.ps1 -Repository $env:GITHUB_REPOSITORY -Branch $env:GITHUB_REF_NAME
