@@ -4,8 +4,8 @@
 
 .DESCRIPTION
     GitHub counts how often each file of a release is downloaded, but keeps only the running
-    total. This reads the total every hour and writes down when it grew, so the record also shows
-    the day of each download. There is one row for a day and a version:
+    total. This reads the total and writes down when it grew, so the record also shows the day of
+    each download. There is one row for a day and a version:
 
       date         the day, in UTC
       version      the version of ZARC AI Bridge
@@ -14,8 +14,9 @@
       read_at_utc  the reading that last filled in the row; after the day is over for a finished day
 
     New downloads happened somewhere between two readings, so they get the day halfway between
-    them. With a reading every hour that is the right day, except for some downloads close to
-    midnight or when GitHub runs this late.
+    them. That is the right day, except for some downloads near midnight, and the further apart the
+    readings, the more of those. GitHub is asked for a reading every hour but can start one hours
+    late. It adds new downloads to its total about every ten minutes.
 
     A day without downloads gets its row once it is over. If GitHub skipped every reading of a day and
     the total grew meanwhile, that day has no row, rather than a 0 that may be wrong. When nothing is
