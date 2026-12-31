@@ -37,12 +37,13 @@ on a copy of any model that matters.
 
 ## Download record
 
-GitHub counts how often each version is downloaded, but shows only the running total. Every night
-that total is written to [records/downloads.csv](records/downloads.csv), so the record also shows
-when. It is a number only: GitHub does not say who downloaded. It includes repeated downloads and
-some made by automated programs. Counting began on the first day in that file. Downloads made before
-that, from the website since 27 December 2026, were not counted.
-
+GitHub counts how often each version is downloaded, but shows only the running total. That total is
+read every hour, and what is new is written to [records/downloads.csv](records/downloads.csv), so the
+record also shows the day. It is a number only: GitHub does not say who downloaded. It includes
+repeated downloads and some made by automated programs. Days are in UTC, and because GitHub can take
+a while to add a download to its total, one made late in the day can land on the next. Counting began
+on the first day in that file. Downloads made before that, from the website since 27 December 2026,
+were not counted.
 ## Feedback and help
 
 Tell us how it goes at [zarcai.tech/feedback](https://zarcai.tech/feedback/). For help, write to

@@ -1,13 +1,17 @@
-# Every night, just after midnight UTC: read GitHub's download totals and write them down.
+# Reads GitHub's download totals every hour and writes down what is new. GitHub is busiest on the
+# hour and often starts such jobs late, so this asks at 17 minutes past, and once more shortly
+# before midnight UTC, where one day ends and the next begins.
 name: Record downloads
 
 on:
   schedule:
-    - cron: '23 0 * * *'
+    - cron: '17 * * * *'
+    - cron: '47 23 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: write # the record
+  actions: read # when the reading before this one was
 
 concurrency:
   group: record-downloads
@@ -26,10 +30,9 @@ jobs:
         shell: pwsh
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          DAY: ${{ github.event_name == 'schedule' && 'yesterday' || 'today' }}
-        run: ./tools/record-downloads.ps1 -Repository $env:GITHUB_REPOSITORY -Day $env:DAY
+        run: ./tools/record-downloads.ps1 -Repository $env:GITHUB_REPOSITORY
 
-      - name: Keep the record
+      - name: Keep what is new
         shell: bash
         env:
           MESSAGE: ${{ steps.count.outputs.message }}
